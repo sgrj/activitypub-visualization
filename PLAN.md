@@ -148,7 +148,7 @@ Commit this section as you go.
 
 - [x] Phase 1 — deps bumped, `createRoot` in playground, all routes clean under React 19
 - [x] Phase 1 — CodeMirror 6 replacing `react-codemirror2` in workshop + forge
-- [ ] Phase 2 — `createRoot` in `src/blog.tsx`, `yarn build-blog`
-- [ ] Phase 2 — bundle copied to `~/projects/blog/static/`, four posts verified light + dark
-- [ ] Phase 3 — `externals` added to `webpack.config.js`, React confirmed absent from `dist/`
+- [x] Phase 2 — `createRoot` in `src/blog.tsx`, `yarn build-blog`
+- [x] Phase 2 — bundle copied to `~/projects/blog/static/`, four posts verified light + dark
+- [x] Phase 3 — `externals` added to `webpack.config.js`, React confirmed absent from `dist/`
 - [ ] Phase 3 — version 2.0.0, peer deps → React 19, published, tagged
