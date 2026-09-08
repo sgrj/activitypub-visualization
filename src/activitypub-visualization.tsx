@@ -177,7 +177,7 @@ export default function ActivityPubVisualization({
   onWorkshopLinkClick?: (json: ILogEvent) => void;
 }) {
   return (
-    <div className='flex flex-col'>
+    <div className='apv-border-box flex flex-col'>
       {logs
         .filter((event) => event.type !== 'keep-alive')
         .map((event, i) => (

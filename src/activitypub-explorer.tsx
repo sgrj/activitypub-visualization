@@ -143,7 +143,7 @@ export default function ActivityPubExplorer({
   } = history[history.length - 1] || {};
 
   return (
-    <div className='dark:text-mastodon-gray-500 dark:bg-mastodon-gray-1000 bg-mastodon-gray-200'>
+    <div className='apv-border-box dark:text-mastodon-gray-500 dark:bg-mastodon-gray-1000 bg-mastodon-gray-200'>
       <div className='p-4 flex items-center'>
         <button
           className={`w-6 h-6 p-0 m-2 ml-0 bg-transparent border-0 ${
@@ -178,7 +178,6 @@ export default function ActivityPubExplorer({
           <input
             className={[
               'w-full',
-              'box-border',
               'p-2.5',
               'rounded',
               'outline-none',

@@ -59,18 +59,17 @@ export default function WebFingerForge({
       {loading ? (
         <LoadingIndicator />
       ) : loadingError != null ? (
-        <div className='h-full m-2 dark:text-red-400 text-red-700 flex flex-col'>
+        <div className='apv-border-box h-full m-2 dark:text-red-400 text-red-700 flex flex-col'>
           {loadingError}
         </div>
       ) : (
-        <div className='h-full m-2 dark:text-white flex flex-col'>
+        <div className='apv-border-box h-full m-2 dark:text-white flex flex-col'>
           <div className='my-2 flex flex-col h-full'>
             <div className='my-1'>
               <span className='font-medium'>WebFinger response</span>
             </div>
             <JsonEditor
               className={[
-                'box-border',
                 'min-h-[24rem]',
                 'h-full',
                 'w-full',

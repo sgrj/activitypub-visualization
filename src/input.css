@@ -1,3 +1,16 @@
+/* This library ships without Tailwind's preflight (@tailwind base is commented out
+   below) so that embedding it cannot restyle the host page. That also means the
+   browser default box-sizing: content-box applies, under which a percentage width
+   combined with padding or a border overflows its container. Scope border-box to
+   the library's own subtrees instead of resetting the host. CodeMirror 6 sets
+   box-sizing on its own elements, so it is unaffected. */
+.apv-border-box,
+.apv-border-box *,
+.apv-border-box *::before,
+.apv-border-box *::after {
+  box-sizing: border-box;
+}
+
 /* @tailwind base; */
 @tailwind components;
 @tailwind utilities;

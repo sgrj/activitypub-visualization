@@ -60,7 +60,7 @@ export default function ActivityWorkshop({
   };
 
   return (
-    <div className='h-full m-2 dark:text-white flex flex-col'>
+    <div className='apv-border-box h-full m-2 dark:text-white flex flex-col'>
       <div>
         <div
           className={`my-1 ${inboxUrlErrorMessage != null ? 'dark:text-red-400 text-red-700' : ''}`}
@@ -71,7 +71,6 @@ export default function ActivityWorkshop({
         <input
           className={[
             'w-full',
-            'box-border',
             'p-2.5',
             'rounded',
             'outline-none',
@@ -110,7 +109,6 @@ export default function ActivityWorkshop({
         </div>
         <JsonEditor
           className={[
-            'box-border',
             'min-h-[24rem]',
             'h-full',
             'w-full',
