@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/activitypub-visualization.js",
   "style": "dist/activitypub-visualization.css",
-  "types": "dist/src/activitypub-visualization.d.ts",
+  "types": "dist/src/index.d.ts",
   "scripts": {
     "prepublishOnly": "npm run build",
     "start": "webpack-dev-server --config webpack.config.dev.js",
