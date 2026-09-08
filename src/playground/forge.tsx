@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { WebFingerForge } from '../index';
 
 import aliceWebFinger from './alice-web-finger.json';

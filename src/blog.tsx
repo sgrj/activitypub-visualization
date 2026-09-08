@@ -1,5 +1,4 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import ActivityPubVisualization from './activitypub-visualization';
 
@@ -17,5 +16,5 @@ export function showActivityLog(logs: Array<ILogEvent>, elt: HTMLElement) {
     );
   }
 
-  ReactDOM.render(<Container />, elt);
+  createRoot(elt).render(<Container />);
 }

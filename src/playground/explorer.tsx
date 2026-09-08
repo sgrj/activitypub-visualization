@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { ActivityPubExplorer } from '../index';
 
 import userEntity from './user-entity.json';

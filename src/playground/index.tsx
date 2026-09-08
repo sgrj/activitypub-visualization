@@ -1,5 +1,4 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import '../input.css';
@@ -49,4 +48,4 @@ const router = createBrowserRouter([
   },
 ]);
 
-ReactDOM.render(<RouterProvider router={router} />, elt);
+createRoot(elt).render(<RouterProvider router={router} />);

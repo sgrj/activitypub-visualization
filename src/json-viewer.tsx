@@ -1,5 +1,3 @@
-import React from 'react';
-
 type JSONValue = string | number | boolean | object | Array<JSONValue> | null;
 
 export default function JsonViewer({

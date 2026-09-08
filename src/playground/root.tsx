@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { Outlet, Link, useSearchParams } from 'react-router-dom';
 
 export default function Root() {

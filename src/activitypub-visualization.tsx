@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import DOMPurify from 'dompurify';
 
@@ -40,7 +40,7 @@ function ActivityDetails({ activity }: { activity: IActivity }) {
       case 'Move':
         return (
           <div className='object overflow-auto'>
-            <div>{activity.object}</div>
+            <div>{typeof activity.object === 'string' ? activity.object : null}</div>
             <div className='italic'>to</div>
             <div>{activity.target}</div>
           </div>

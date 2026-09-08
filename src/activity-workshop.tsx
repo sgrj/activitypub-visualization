@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-import { Controlled as CodeMirror } from 'react-codemirror2';
-
+import JsonEditor from './json-editor';
 import LoadingIndicator from './loading-indicator';
 
 import './input.css';
-import './codemirror.css';
-
-import 'codemirror/mode/javascript/javascript';
-import 'codemirror/addon/display/placeholder';
 
 export default function ActivityWorkshop({
   activity,
@@ -113,7 +108,7 @@ export default function ActivityWorkshop({
           <span className='font-medium'>Activity</span>
           {activityErrorMessage && <span className='pl-2'>{activityErrorMessage}</span>}
         </div>
-        <CodeMirror
+        <JsonEditor
           className={[
             'box-border',
             'min-h-[24rem]',
@@ -128,22 +123,14 @@ export default function ActivityWorkshop({
               : 'border-mastodon-gray-500 dark:border-mastodon-gray-800',
           ].join(' ')}
           value={activity}
-          onBeforeChange={(editor, data, value) => {
+          placeholder={
+            'Insert your activity JSON here. For example\n{\n  "@context":"https://www.w3.org/ns/activitystreams",\n  "id":"https://activitypub.academy/some-id",\n  "type":"Follow",\n  "actor":"https://activitypub.academy/users/bob",\n  "object":"https://activitypub.academy/users/alice"\n}\n'
+          }
+          onChange={(value) => {
             setActivityErrorMessage(null);
             setErrorMessage(null);
             setSentMessage(null);
             onActivityChange(value);
-          }}
-          options={{
-            mode: { name: 'javascript', json: true },
-            extraKeys: { 'Ctrl-Space': 'autocomplete' },
-            hintOptions: { completeSingle: false },
-            lineNumbers: false,
-            readOnly: false,
-            inputStyle: 'textarea', // fix weird behavior on android
-            autocorrect: false,
-            placeholder:
-              'Insert your activity JSON here. For example\n{\n  "@context":"https://www.w3.org/ns/activitystreams",\n  "id":"https://activitypub.academy/some-id",\n  "type":"Follow",\n  "actor":"https://activitypub.academy/users/bob",\n  "object":"https://activitypub.academy/users/alice"\n}\n',
           }}
         />
       </div>

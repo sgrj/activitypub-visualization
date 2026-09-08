@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import LoadingIndicator from './loading-indicator';
 import JsonViewer from './json-viewer';

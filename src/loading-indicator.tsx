@@ -1,5 +1,3 @@
-import React from 'react';
-
 import './loading-indicator.css';
 
 export default function LoadingIndictor({

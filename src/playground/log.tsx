@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { ILogEvent } from '../types';
 import { ActivityPubVisualization } from '../index';
 

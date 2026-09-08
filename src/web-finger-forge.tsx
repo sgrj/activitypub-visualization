@@ -1,14 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { Controlled as CodeMirror } from 'react-codemirror2';
-
+import JsonEditor from './json-editor';
 import LoadingIndicator from './loading-indicator';
 
 import './input.css';
-import './codemirror.css';
-
-import 'codemirror/mode/javascript/javascript';
-import 'codemirror/addon/display/placeholder';
 
 export default function WebFingerForge({
   onSubmit,
@@ -73,7 +68,7 @@ export default function WebFingerForge({
             <div className='my-1'>
               <span className='font-medium'>WebFinger response</span>
             </div>
-            <CodeMirror
+            <JsonEditor
               className={[
                 'box-border',
                 'min-h-[24rem]',
@@ -86,20 +81,11 @@ export default function WebFingerForge({
                 'border-mastodon-gray-500 dark:border-mastodon-gray-800',
               ].join(' ')}
               value={value}
-              onBeforeChange={(editor, data, value) => {
+              placeholder='Insert the WebFinger response here.'
+              onChange={(value) => {
                 setValue(value);
                 setSaveError(null);
                 setSaveMessage(null);
-              }}
-              options={{
-                mode: { name: 'javascript', json: true },
-                extraKeys: { 'Ctrl-Space': 'autocomplete' },
-                hintOptions: { completeSingle: false },
-                lineNumbers: false,
-                readOnly: false,
-                inputStyle: 'textarea', // fix weird behavior on android
-                autocorrect: false,
-                placeholder: 'Insert the WebFinger response here.',
               }}
             />
           </div>

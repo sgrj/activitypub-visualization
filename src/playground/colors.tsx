@@ -1,5 +1,3 @@
-import React from 'react';
-
 function Color({ color }: { color: string }) {
   return (
     <div className='flex items-center p-0'>
