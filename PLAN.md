@@ -151,4 +151,5 @@ Commit this section as you go.
 - [x] Phase 2 — `createRoot` in `src/blog.tsx`, `yarn build-blog`
 - [x] Phase 2 — bundle copied to `~/projects/blog/static/`, four posts verified light + dark
 - [x] Phase 3 — `externals` added to `webpack.config.js`, React confirmed absent from `dist/`
-- [ ] Phase 3 — version 2.0.0, peer deps → React 19, published, tagged
+- [x] Phase 3 — version 2.0.0, peer deps → React 19
+- [ ] Phase 3 — published to npm + tagged (blocked: `npm whoami` returns 401, needs `npm login`)
