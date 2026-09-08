@@ -99,9 +99,9 @@ function LogEvent({
   const [showSource, setShowSource] = useState(false);
 
   return (
-    <div className={`w-4/5 ${event.type == 'inbound' ? '' : 'self-end'}`}>
+    <div className={`w-4/5 m-1 ${event.type == 'inbound' ? '' : 'self-end'}`}>
       <div
-        className={`bg-white text-black dark:bg-mastodon-gray-900 dark:text-white flex flex-col p-1 m-1 rounded rounded-tl-none  ${
+        className={`bg-white text-black dark:bg-mastodon-gray-900 dark:text-white flex flex-col p-1 rounded rounded-tl-none  ${
           event.failure && 'border-red-600 dark:border-red-500 border-solid border'
         }`}
       >
