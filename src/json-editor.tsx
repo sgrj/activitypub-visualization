@@ -1,5 +1,14 @@
-import CodeMirror, { minimalSetup } from '@uiw/react-codemirror';
-import { EditorView } from '@codemirror/view';
+import { useEffect, useRef } from 'react';
+
+import { EditorState } from '@codemirror/state';
+import {
+  EditorView,
+  drawSelection,
+  highlightSpecialChars,
+  keymap,
+  placeholder as placeholderExtension,
+} from '@codemirror/view';
+import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { json } from '@codemirror/lang-json';
 import {
   HighlightStyle,
@@ -38,9 +47,6 @@ const theme = EditorView.theme({
   '&.cm-focused .cm-selectionBackground': {
     backgroundColor: 'var(--apv-cm-selection)',
   },
-  '.cm-activeLine': {
-    backgroundColor: 'transparent',
-  },
   '.cm-placeholder': {
     fontStyle: 'italic',
     color: 'var(--apv-cm-placeholder)',
@@ -55,14 +61,20 @@ const highlightStyle = HighlightStyle.define([
   { tag: [tags.separator, tags.brace, tags.squareBracket], color: 'var(--apv-cm-punctuation)' },
 ]);
 
-// `basicSetup` would drag in autocompletion, search and lint — none of which the
-// CodeMirror 5 setup this replaces had, and together the bulk of the bundle.
+// Assembled by hand rather than taken from @codemirror/basic-setup or
+// @uiw/react-codemirror, both of which pull in autocompletion, search and lint
+// unconditionally. None of those are used here, and together they are most of
+// the bundle.
 const extensions = [
-  minimalSetup(),
+  highlightSpecialChars(),
+  history(),
+  drawSelection(),
+  keymap.of([...defaultKeymap, ...historyKeymap]),
   json(),
   syntaxHighlighting(highlightStyle),
   bracketMatching(),
   indentOnInput(),
+  theme,
 ];
 
 export default function JsonEditor({
@@ -76,15 +88,50 @@ export default function JsonEditor({
   placeholder?: string;
   onChange: (value: string) => void;
 }) {
-  return (
-    <CodeMirror
-      className={`apv-json-editor ${className ?? ''}`}
-      value={value}
-      placeholder={placeholder}
-      theme={theme}
-      extensions={extensions}
-      basicSetup={false}
-      onChange={onChange}
-    />
-  );
+  const host = useRef<HTMLDivElement>(null);
+  const view = useRef<EditorView>(null);
+
+  // Kept in a ref so that changing the handler does not tear down the editor.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    const editorView = new EditorView({
+      state: EditorState.create({
+        doc: value,
+        extensions: [
+          ...extensions,
+          placeholderExtension(placeholder ?? ''),
+          EditorView.updateListener.of((update) => {
+            if (update.docChanged) {
+              onChangeRef.current(update.state.doc.toString());
+            }
+          }),
+        ],
+      }),
+      parent: host.current,
+    });
+    view.current = editorView;
+
+    return () => {
+      editorView.destroy();
+      view.current = null;
+    };
+    // Deliberately empty: the editor is created once and then driven by
+    // dispatch. `value` seeds the initial document; the effect below keeps it
+    // in sync, and `onChange` is read through a ref.
+  }, []);
+
+  // Keep the document in sync when the parent drives the value, without
+  // clobbering the selection on edits that originated here.
+  useEffect(() => {
+    const editorView = view.current;
+    if (editorView && value !== editorView.state.doc.toString()) {
+      editorView.dispatch({
+        changes: { from: 0, to: editorView.state.doc.length, insert: value },
+      });
+    }
+  }, [value]);
+
+  return <div ref={host} className={`apv-json-editor ${className ?? ''}`} />;
 }
