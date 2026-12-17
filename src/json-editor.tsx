@@ -77,15 +77,26 @@ const extensions = [
   theme,
 ];
 
+// CodeMirror injects its theme as a <style> element. Under a CSP with a style-src nonce that
+// element is blocked unless it carries the nonce. An explicit prop wins; otherwise fall back to
+// the `<meta name="style-nonce">` tag that Mastodon renders.
+function resolveNonce(nonce?: string): string | undefined {
+  if (nonce) return nonce;
+  if (typeof document === 'undefined') return undefined;
+  return document.querySelector<HTMLMetaElement>('meta[name=style-nonce]')?.content || undefined;
+}
+
 export default function JsonEditor({
   className,
   value,
   placeholder,
+  nonce,
   onChange,
 }: {
   className?: string;
   value: string;
   placeholder?: string;
+  nonce?: string;
   onChange: (value: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -96,12 +107,14 @@ export default function JsonEditor({
   onChangeRef.current = onChange;
 
   useEffect(() => {
+    const resolvedNonce = resolveNonce(nonce);
     const editorView = new EditorView({
       state: EditorState.create({
         doc: value,
         extensions: [
           ...extensions,
           placeholderExtension(placeholder ?? ''),
+          ...(resolvedNonce ? [EditorView.cspNonce.of(resolvedNonce)] : []),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) {
               onChangeRef.current(update.state.doc.toString());

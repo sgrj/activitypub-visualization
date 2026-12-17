@@ -8,9 +8,11 @@ import './input.css';
 export default function WebFingerForge({
   onSubmit,
   loadData,
+  nonce,
 }: {
   onSubmit: (value: string) => Promise<void>;
   loadData: () => Promise<string>;
+  nonce?: string;
 }) {
   const [saveError, setSaveError] = useState(null);
   const [saveMessage, setSaveMessage] = useState(null);
@@ -80,6 +82,7 @@ export default function WebFingerForge({
                 'border-mastodon-gray-500 dark:border-mastodon-gray-800',
               ].join(' ')}
               value={value}
+              nonce={nonce}
               placeholder='Insert the WebFinger response here.'
               onChange={(value) => {
                 setValue(value);

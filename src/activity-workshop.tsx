@@ -11,12 +11,14 @@ export default function ActivityWorkshop({
   onSubmit,
   onActivityChange,
   onInboxUrlChange,
+  nonce,
 }: {
   activity?: string;
   inboxUrl?: string;
   onSubmit: () => Promise<void>;
   onActivityChange: (activity: string) => void;
   onInboxUrlChange: (inboxUrl: string) => void;
+  nonce?: string;
 }) {
   const [errorMessage, setErrorMessage] = useState(null);
   const [activityErrorMessage, setActivityErrorMessage] = useState(null);
@@ -121,6 +123,7 @@ export default function ActivityWorkshop({
               : 'border-mastodon-gray-500 dark:border-mastodon-gray-800',
           ].join(' ')}
           value={activity}
+          nonce={nonce}
           placeholder={
             'Insert your activity JSON here. For example\n{\n  "@context":"https://www.w3.org/ns/activitystreams",\n  "id":"https://activitypub.academy/some-id",\n  "type":"Follow",\n  "actor":"https://activitypub.academy/users/bob",\n  "object":"https://activitypub.academy/users/alice"\n}\n'
           }
