@@ -21,7 +21,7 @@ jobs:
           # No registry-url: it makes setup-node write an auth-token line into .npmrc,
           # which can shadow the OIDC exchange. npmjs.org is the default registry anyway.
 
-      # Trusted publishing needs npm >= 11.5.1.
+      # Staged publishing needs npm >= 11.15.0.
       - name: Update npm
         run: npm install -g npm@latest
 
@@ -36,5 +36,10 @@ jobs:
 
       - run: npm ci
 
-      # prepublishOnly runs the build. Provenance is attached automatically.
-      - run: npm publish
+      # Built explicitly rather than relying on prepublishOnly running under `npm stage`.
+      - run: npm run build
+
+      # Uploads to npm's staging queue. The version goes live only once a maintainer
+      # approves it with 2FA (npmjs.com -> package -> Staged Packages, or `npm stage approve`).
+      # The trusted publisher on npmjs.com is configured for staged publishing only.
+      - run: npm stage publish
